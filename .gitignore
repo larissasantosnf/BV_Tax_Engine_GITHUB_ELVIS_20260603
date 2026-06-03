@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.tanstack/
+frontend/.wrangler/
+
+# Dados locais gerados em teste
+backend/data/uploads/*
+backend/data/sessions/*
+backend/data/exports/*
+backend/logs/*
+!backend/data/.gitkeep
+!backend/logs/.gitkeep
+
+# Logs temporarios
+*.log
