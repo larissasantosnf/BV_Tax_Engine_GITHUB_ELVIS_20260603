@@ -583,8 +583,57 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     }),
-};
 
+  processEasyway: (file: File) => {
+      const fd = new FormData();
+      fd.append("file", file);
+      return req<{
+        ok: boolean;
+        easyway?: {
+          tipo_arquivo: string;
+          row_count: number;
+          records: Record<string, unknown>[];
+          metadata: Record<string, string | null>;
+          original_file_name: string;
+          excel_file_name: string;
+          metadata_file_name: string;
+          download_url: string;
+          metadata_download_url: string;
+        };
+        error?: string;
+      }>("/api/easyway/process", { method: "POST", body: fd });
+    },
+
+  emailPreview: (sessionId: string, type: string, body?: string) => {
+    const params = body ? `?body=${encodeURIComponent(body)}` : "";
+    return req<{
+      ok: boolean;
+      data?: Record<string, unknown>;
+      html?: string;
+      error?: string;
+    }>(`/api/sessions/${sessionId}/email-preview/${type}${params}`);
+  },
+
+  sendEmail: (
+    sessionId: string,
+    type: string,
+    payload: {
+      to: string[];
+      cc?: string[];
+      subject?: string;
+      body?: string;
+      password: string;
+    },
+  ) =>
+    req<{ ok: boolean; message?: string; error?: string }>(
+      `/api/sessions/${sessionId}/email/${type}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+    ),
+};
 
 export function formatBytes(n?: number): string {
   if (!n || n <= 0) return "—";

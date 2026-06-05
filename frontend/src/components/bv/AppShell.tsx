@@ -18,6 +18,8 @@ import {
   Command,
   FileSpreadsheet,
   Sparkles,
+  ScanSearch,
+  Mail,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -46,6 +48,8 @@ const SECTIONS: Array<{
       { to: "/tratamento", label: "Tratamento de contas", icon: ListChecks },
       { to: "/plano-contas", label: "Plano de contas", icon: BookOpen },
       { to: "/sheets/lead", label: "Validação Easy Way", icon: ShieldCheck },
+      { to: "/easyway", label: "Easy Way PDF", icon: ScanSearch },
+      { to: "/email", label: "E-mails Fiscais", icon: Mail }, 
     ],
   },
   {
@@ -109,6 +113,8 @@ const ROUTE_TITLES: Record<string, { crumb: string; section: string }> = {
   "/tratamento": { crumb: "Tratamento de contas", section: "Preparação" },
   "/plano-contas": { crumb: "Plano de contas", section: "Preparação" },
   "/simulacao": { crumb: "Simulação final", section: "Reanálise" },
+  "/easyway": { crumb: "Easy Way PDF", section: "Preparação" },
+  "/email": { crumb: "E-mails Fiscais", section: "Preparação" },
   "/sheets/check-pdd": { crumb: "Check PDD", section: "Apuração" },
   "/sheets/balancete": { crumb: "Balancete", section: "Apuração" },
   "/sheets/aa": { crumb: "AA", section: "Apuração" },

@@ -17,6 +17,8 @@ from core.session_manager import SessionManager
 from core.treatment_engine import TreatmentEngine
 from core.validation_engine import SimulationOrchestrator
 from core.workbook_loader import WorkbookLoader
+from engines.easyway import register_easyway_routes
+from engines.send_email_engine import register_email_routes
 
 
 def create_app() -> Flask:
@@ -455,6 +457,9 @@ def create_app() -> Flask:
     @app.get("/downloads/exports/<path:filename>")
     def download_export(filename: str):
         return send_from_directory(EXPORTS_DIR, filename, as_attachment=True)
+
+    register_easyway_routes(app, UPLOADS_DIR, EXPORTS_DIR)
+    register_email_routes(app, session_manager)
 
     return app
 

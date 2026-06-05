@@ -13,6 +13,8 @@ import { Route as UploadRouteImport } from './routes/upload'
 import { Route as TratamentoRouteImport } from './routes/tratamento'
 import { Route as SimulacaoRouteImport } from './routes/simulacao'
 import { Route as PlanoContasRouteImport } from './routes/plano-contas'
+import { Route as EmailRouteImport } from './routes/email'
+import { Route as EasywayRouteImport } from './routes/easyway'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SheetsVc1Vc2RouteImport } from './routes/sheets.vc1-vc2'
@@ -55,6 +57,16 @@ const SimulacaoRoute = SimulacaoRouteImport.update({
 const PlanoContasRoute = PlanoContasRouteImport.update({
   id: '/plano-contas',
   path: '/plano-contas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmailRoute = EmailRouteImport.update({
+  id: '/email',
+  path: '/email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EasywayRoute = EasywayRouteImport.update({
+  id: '/easyway',
+  path: '/easyway',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -176,6 +188,8 @@ const SheetsAaRoute = SheetsAaRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/easyway': typeof EasywayRoute
+  '/email': typeof EmailRoute
   '/plano-contas': typeof PlanoContasRoute
   '/simulacao': typeof SimulacaoRoute
   '/tratamento': typeof TratamentoRoute
@@ -205,6 +219,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/easyway': typeof EasywayRoute
+  '/email': typeof EmailRoute
   '/plano-contas': typeof PlanoContasRoute
   '/simulacao': typeof SimulacaoRoute
   '/tratamento': typeof TratamentoRoute
@@ -235,6 +251,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/easyway': typeof EasywayRoute
+  '/email': typeof EmailRoute
   '/plano-contas': typeof PlanoContasRoute
   '/simulacao': typeof SimulacaoRoute
   '/tratamento': typeof TratamentoRoute
@@ -266,6 +284,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dashboard'
+    | '/easyway'
+    | '/email'
     | '/plano-contas'
     | '/simulacao'
     | '/tratamento'
@@ -295,6 +315,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/dashboard'
+    | '/easyway'
+    | '/email'
     | '/plano-contas'
     | '/simulacao'
     | '/tratamento'
@@ -324,6 +346,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/dashboard'
+    | '/easyway'
+    | '/email'
     | '/plano-contas'
     | '/simulacao'
     | '/tratamento'
@@ -354,6 +378,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRoute
+  EasywayRoute: typeof EasywayRoute
+  EmailRoute: typeof EmailRoute
   PlanoContasRoute: typeof PlanoContasRoute
   SimulacaoRoute: typeof SimulacaoRoute
   TratamentoRoute: typeof TratamentoRoute
@@ -409,6 +435,20 @@ declare module '@tanstack/react-router' {
       path: '/plano-contas'
       fullPath: '/plano-contas'
       preLoaderRoute: typeof PlanoContasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/email': {
+      id: '/email'
+      path: '/email'
+      fullPath: '/email'
+      preLoaderRoute: typeof EmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/easyway': {
+      id: '/easyway'
+      path: '/easyway'
+      fullPath: '/easyway'
+      preLoaderRoute: typeof EasywayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -578,6 +618,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRoute,
+  EasywayRoute: EasywayRoute,
+  EmailRoute: EmailRoute,
   PlanoContasRoute: PlanoContasRoute,
   SimulacaoRoute: SimulacaoRoute,
   TratamentoRoute: TratamentoRoute,
